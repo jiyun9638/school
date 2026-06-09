@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경기 창조고등학교</title>
+    <style>
+        /* 기본 스타일 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', dotum, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 헤더 & 네비게이션 */
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #003366;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            color: #003366;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #003366;
+        }
+
+        /* 로그인 / 로그아웃 버튼 */
+        .login-btn {
+            background-color: #003366;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #002244;
+            transform: scale(1.05);
+        }
+
+        /* 메인 비주얼 배너 (학교 건물 전경 느낌의 이미지 배경) */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.65), rgba(0, 51, 102, 0.65)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center/cover;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+            opacity: 0.9;
+        }
+
+        /* 메인 콘텐츠 영역 */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 30px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #003366;
+            border-left: 5px solid #ffcc00;
+            padding-left: 12px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .intro-card {
+            background: #f8fafd;
+            padding: 20px;
+            border-top: 3px solid #003366;
+            border-radius: 6px;
+        }
+
+        .intro-card h3 {
+            font-size: 1.1rem;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        /* 학교 사진 갤러리 그리드 레이아웃 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 160px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 51, 102, 0.85);
+            color: white;
+            padding: 8px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* 공지사항 목록 */
+        .notice-list {
+            list-style: none;
+        }
+
+        .notice-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notice-list li:last-child { border-bottom: none; }
+
+        .notice-list a { 
+            text-decoration: none; 
+            color: #4a5568; 
+            max-width: 80%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+        .notice-list a:hover { text-decoration: underline; color: #003366; }
+        .date-badge {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* 모달 팝업 스타일 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            display: none;
+        }
+
+        .modal-overlay.active .modal-box.show {
+            display: block;
+            transform: translateY(0);
+        }
+
+        .modal-box h3 {
+            font-size: 22px;
+            color: #003366;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close-btn:hover { color: #333; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus { border-color: #003366; box-shadow: 0 0 0 3px rgba(0,51,102,0.15); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { background-color: #002244; }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .form-footer a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 4px;
+        }
+
+        .form-footer a:hover { text-decoration: underline; }
+
+        footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            border-top: 4px solid #003366;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .container { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .intro-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo"><a href="#">경기창조고등학교</a></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#intro">학교소개</a></li>
+                    <li><a href="#gallery">학교사진</a></li>
+                    <li><a href="#notice">공지사항</a></li>
+                    <li id="authBtnArea"><button class="login-btn" onclick="openModal('login')">로그인</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1 id="welcomeTitle">창조적으로 생각하고 꿈을 키우는 곳</h1>
+        <p id="welcomeSub">경기창조고등학교 홈페이지에 오신 것을 환영합니다.</p>
+    </div>
+
+    <div class="container">
+        <main>
+            <section id="intro">
+                <h2>학교 소개</h2>
+                <p style="margin-bottom: 20px; color: #4a5568;">경기도 안성시 공도읍에 위치한 경기창조고등학교는 학생들이 스스로 꿈을 찾고, 창의적인 생각을 펼치며, 따뜻한 인성을 함양할 수 있도록 최선을 다하고 있습니다.</p>
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <h3>교훈</h3>
+                        <p>창조 (Creative), 성실 (Sincere), 협동 (Cooperative)</p>
+                    </div>
+                    <div class="intro-card">
+                        <h3>학교 상징</h3>
+                        <p>교목: 소나무 (늘 푸른 기상) / 교화: 장미 (열정과 사랑)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery">
+                <h2>학교 사진 갤러리</h2>
+                <p style="color: #718096; font-size: 0.9rem;">📸 경기창조고등학교의 활기찬 교육 활동 현장입니다.</p>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="과학 실험 수업">
+                        <div class="gallery-caption">창의 과학 실습 수업</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="도서관 학습 정보실">
+                        <div class="gallery-caption">도서관 및 정보연구실</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="문화 예술 교육">
+                        <div class="gallery-caption">동아리 종합 발표 무대</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <aside>
+            <section id="notice">
+                <h2>공지사항</h2>
+                <ul class="notice-list">
+                    <li>
+                        <a href="https://ggcj-h.goean.kr" target="_blank" title="경기창조고 메인 홈으로 이동">
+                            🏫 경기창조고 공식 홈
+                        </a> 
+                        <span class="date-badge">바로가기</span>
+                    </li>
+                    <li>
+                        <a href="https://ggcj-h.goean.kr/ggcj-h/na/ntc/selectNtcList.do?mi=1103233" target="_blank" title="학교 공지사항으로 이동">
+                            📢 학교 새소식 게시판
+                        </a> 
+                        <span class="date-badge">바로가기</span>
+                    </li>
+                    <li>
+                        <a href="https://ggcj-h.goean.kr/ggcj-h/na/ntc/selectNtcList.do?mi=1103248" target="_blank" title="오늘의 급식으로 이동">
+                            🍱 급식 메뉴 확인하기
+                        </a> 
+                        <span class="date-badge">바로가기</span>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" id="loginBox">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3>창조고등학교 로그인</h3>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="loginId">아이디</label>
+                    <input type="text" id="loginId" placeholder="아이디를 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPw">비밀번호</label>
+                    <input type="password" id="loginPw" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="submit-btn">로그인</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" onclick="openModal('findId')">아이디 찾기</a> | 
+                <a href="#" onclick="openModal('findPw')">비밀번호 찾기</a> | 
+                <a href="#" onclick="openModal('register')">회원가입</a>
+            </div>
+        </div>
+
+        <div class="modal-box" id="registerBox">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3>학교 홈페이지 회원가입</h3>
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label for="regId">사용할 아이디</label>
+                    <input type="text" id="regId" placeholder="아이디 입력" required>
+                </div>
+                <div class="input-group">
+                    <label for="regPw">비밀번호</label>
+                    <input type="password" id="regPw" placeholder="비밀번호 입력" required>
+                </div>
+                <div class="input-group">
+                    <label for="regName">이름</label>
+                    <input type="text" id="regName" placeholder="실명 입력" required>
+                </div>
+                <div class="input-group">
+                    <label for="regEmail">이메일 주소</label>
+                    <input type="email" id="regEmail" placeholder="example@email.com" required>
+                </div>
+                <button type="submit" class="submit-btn">가입 완료하기</button>
+            </form>
+            <div class="form-footer">
+                이미 계정이 있으신가요? <a href="#" onclick="openModal('login')">로그인하기</a>
+            </div>
+        </div>
+
+        <div class="modal-box" id="findIdBox">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3>아이디 찾기</h3>
+            <form onsubmit="handleFindId(event)">
+                <div class="input-group">
+                    <label for="findIdName">이름</label>
+                    <input type="text" id="findIdName" placeholder="가입한 이름 입력" required>
+                </div>
+                <div class="input-group">
+                    <label for="findIdEmail">이메일 주소</label>
+                    <input type="email" id="findIdEmail" placeholder="가입한 이메일 입력" required>
+                </div>
+                <button type="submit" class="submit-btn">아이디 찾기</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" onclick="openModal('login')">로그인으로 돌아가기</a>
+            </div>
+        </div>
+
+        <div class="modal-box" id="findPwBox">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3>비밀번호 찾기</h3>
+            <form onsubmit="handleFindPw(event)">
+                <div class="input-group">
+                    <label for="findPwId">아이디</label>
+                    <input type="text" id="findPwId" placeholder="아이디 입력" required>
+                </div>
+                <div class="input-group">
+                    <label for="findPwName">이름</label>
+                    <input type="text" id="findPwName" placeholder="이름 입력" required>
+                </div>
+                <button type="submit" class="submit-btn">비밀번호 확인</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" onclick="openModal('login')">로그인으로 돌아가기</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p> 경기도 안성시 공도읍 공도5로 37 | 교무실: 031-646-2140 | 행정실: 031-646-2202</p>
+        <p style="margin-top: 5px;">&copy; 경기창조고등학교. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const overlay = document.getElementById('modalOverlay');
+        const boxes = {
+            login: document.getElementById('loginBox'),
+            register: document.getElementById('registerBox'),
+            findId: document.getElementById('findIdBox'),
+            findPw: document.getElementById('findPwBox')
+        };
+
+        function openModal(type) {
+            overlay.classList.add('active');
+            for (let key in boxes) { boxes[key].classList.remove('show'); }
+            boxes[type].classList.add('show');
+        }
+
+        function closeModal() {
+            overlay.classList.remove('active');
+            for (let key in boxes) { boxes[key].classList.remove('show'); }
+        }
+
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const id = document.getElementById('regId').value;
+            const pw = document.getElementById('regPw').value;
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+
+            if(localStorage.getItem(id)) {
+                alert('이미 존재하는 아이디입니다.');
+                return;
+            }
+
+            const userData = { pw: pw, name: name, email: email };
+            localStorage.setItem(id, JSON.stringify(userData));
+
+            alert('회원가입이 완료되었습니다! 가입하신 아이디로 로그인해 주세요.');
+            openModal('login');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('loginId').value;
+            const pw = document.getElementById('loginPw').value;
+
+            const storedData = localStorage.getItem(id);
+
+            if (!storedData) {
+                alert('등록되지 않은 아이디입니다.');
+                return;
+            }
+
+            const user = JSON.parse(storedData);
+
+            if (user.pw !== pw) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+
+            alert(user.name + '님, 환영합니다!');
+            document.getElementById('authBtnArea').innerHTML = `<button class="login-btn" onclick="handleLogout()">로그아웃</button>`;
+            document.getElementById('welcomeTitle').innerText = user.name + "님, 즐거운 학교 생활 되세요!";
+            document.getElementById('welcomeSub').innerText = "경기창조고등학교 홈페이지에 로그인 중입니다.";
+            closeModal();
+        }
+
+        function handleLogout() {
+            alert('로그아웃 되었습니다.');
+            document.getElementById('authBtnArea').innerHTML = `<button class="login-btn" onclick="openModal('login')">로그인</button>`;
+            document.getElementById('welcomeTitle').innerText = "창조적으로 생각하고 꿈을 키우는 곳";
+            document.getElementById('welcomeSub').innerText = "경기창조고등학교 홈페이지에 오신 것을 환영합니다.";
+        }
+
+        function handleFindId(e) {
+            e.preventDefault();
+            const name = document.getElementById('findIdName').value;
+            const email = document.getElementById('findIdEmail').value;
+            
+            for(let i=0; i<localStorage.length; i++) {
+                let key = localStorage.key(i);
+                try {
+                    let user = JSON.parse(localStorage.getItem(key));
+                    if(user.name === name && user.email === email) {
+                        alert(name + '님의 아이디는 [' + key + '] 입니다.');
+                        openModal('login');
+                        return;
+                    }
+                } catch(e) {}
+            }
+            alert('일치하는 회원 정보가 없습니다.');
+        }
+
+        function handleFindPw(e) {
+            e.preventDefault();
+            const id = document.getElementById('findPwId').value;
+            const name = document.getElementById('findPwName').value;
+
+            const storedData = localStorage.getItem(id);
+            if(storedData) {
+                const user = JSON.parse(storedData);
+                if(user.name === name) {
+                    alert(name + '님의 비밀번호는 [' + user.pw + '] 입니다.');
+                    openModal('login');
+                    return;
+                }
+            }
+            alert('입력하신 정보와 일치하는 계정이 없습니다.');
+        }
+    </script>
+</body>
+</html>
